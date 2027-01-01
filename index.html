@@ -1,15 +1,39 @@
-<!doctype html><html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#426b55"><meta name="description" content="Catatan keuangan keluarga">
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>Family Finance</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f4f6f1;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-#app{height:100%;height:100dvh;display:flex;flex-direction:column}header{height:42px;flex:none;display:flex;align-items:center;justify-content:center;background:#426b55;color:white;font-size:14px;font-weight:700}
-main{flex:1;min-height:0;position:relative}iframe{width:100%;height:100%;border:0;background:#f4f6f1;display:block}
-#loading{position:absolute;inset:0;display:grid;place-items:center;background:#f4f6f1;color:#426b55;font-size:14px;z-index:1}
-</style></head><body><div id="app"><header>Family Finance</header><main>
-<div id="loading">Membuka Family Finance…</div><iframe id="finance" title="Family Finance" src="https://script.google.com/macros/s/AKfycbxJz1-cvFmldpa2SrqLCQKcBNYiBnbE8imUcaBPOWxud0zdVh_WbjctWOyTyaAIw8mJeA/exec" allow="clipboard-read; clipboard-write"></iframe>
-</main></div><script>
-document.getElementById('finance').addEventListener('load',()=>document.getElementById('loading').style.display='none');
-if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));
-</script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172b27">
+  <meta name="description" content="Family Finance - pengelolaan keuangan keluarga">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Family Finance</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#142521;color:#f4f5ef}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#29443a,#142521 65%)}
+    main{width:min(100%,420px);text-align:center;padding:34px 24px;border:1px solid #52675a;border-radius:28px;background:#1b302a;box-shadow:0 22px 70px #0006}
+    img{width:88px;height:88px;border-radius:22px;margin-bottom:18px}h1{font-size:27px;margin:0 0 8px}p{color:#c4cec5;line-height:1.55;margin:0 0 24px}
+    a,button{display:block;width:100%;border:0;border-radius:14px;padding:16px 18px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+    #open{background:#c8d6b2;color:#17251f}#install{margin-top:12px;background:#30483d;color:#f4f5ef;border:1px solid #647967;display:none}
+    small{display:block;margin-top:18px;color:#9eafa3;line-height:1.5}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon-192.png" alt="Family Finance">
+    <h1>Family Finance</h1>
+    <p>Aplikasi keuangan keluarga. Tekan tombol di bawah untuk membuka aplikasi utama.</p>
+    <a id="open" href="https://script.google.com/macros/s/AKfycbxJz1-cvFmldpa2SrqLCQKcBNYiBnbE8imUcaBPOWxud0zdVh_WbjctWOyTyaAIw8mJeA/exec">Buka Family Finance</a>
+    <button id="install" type="button">Pasang aplikasi</button>
+    <small>Gunakan akun Google yang memiliki izin akses ke aplikasi.</small>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    let installPrompt;
+    const installButton=document.getElementById('install');
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.style.display='block'});
+    installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none'});
+  </script>
+</body>
+</html>
