@@ -1,0 +1,15 @@
+<!doctype html><html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#426b55"><meta name="description" content="Catatan keuangan keluarga">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Family Finance</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f4f6f1;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}header{height:42px;flex:none;display:flex;align-items:center;justify-content:center;background:#426b55;color:white;font-size:14px;font-weight:700}
+main{flex:1;min-height:0;position:relative}iframe{width:100%;height:100%;border:0;background:#f4f6f1;display:block}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#f4f6f1;color:#426b55;font-size:14px;z-index:1}
+</style></head><body><div id="app"><header>Family Finance</header><main>
+<div id="loading">Membuka Family Finance…</div><iframe id="finance" title="Family Finance" src="https://script.google.com/macros/s/AKfycbxJz1-cvFmldpa2SrqLCQKcBNYiBnbE8imUcaBPOWxud0zdVh_WbjctWOyTyaAIw8mJeA/exec" allow="clipboard-read; clipboard-write"></iframe>
+</main></div><script>
+document.getElementById('finance').addEventListener('load',()=>document.getElementById('loading').style.display='none');
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));
+</script></body></html>
